@@ -1,36 +1,21 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Assumptions
 
-## Getting Started
+## This dashboard is for a multi-national company who has a lot of affiliates around the globe
 
-First, run the development server:
+## The companies that appear in the dashboard are the affiliates of the multi-national company
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### 속지주의
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**핵심 원칙은 '속지주의(屬地主義, Territorial Principle)'입니다.** 즉, 비즈니스가 이루어지는 **땅(국가)의 법**을 따른다는 뜻입니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1.  **현지 법인 설립:** 다국적 기업(예: _삼성전자_)이 해외(예: 미국 텍사스)에 공장을 지을 때는, *보통 그 나라의 법에 따라 현지 법인(예: Samsung Austin Semiconductor, LLC)*을 세웁니다. 이 회사는 _서류상으로 미국 회사입니다._
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2.  **현지 법률 준수:** 이 미국 회사는 당연히 사업장의 모든 활동에 대해 **미국 법률**을 따라야 합니다. 여기에는 노동법, 조세법뿐만 아니라 **환경 규제 및 탄소세 관련 법안**이 모두 포함됩니다.
 
-## Learn More
+3.  **국가별 세금 부과:** 따라서 삼성전자 텍사스 공장에서 나오는 탄소 배출량은 **미국의 탄소세 정책**에 따라 세금이 부과되고, 현대자동차 체코 공장은 **유럽연합(EU)의 규제**를 따르는 것입니다. 한국 본사와는 별개로 현지에서 독립적으로 세금을 내게 됩니다.
 
-To learn more about Next.js, take a look at the following resources:
+**결론적으로, 기업의 국적과 상관없이 자회사나 계열사가 위치한 '장소'의 법률에 따라 탄소세가 부과된다고 보시면 가장 정확합니다.**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 전제 - 탄소세 동일 가정
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- 탄소세 계산을 위해, 모든 국가의 톤당 탄소 가격을 $50로 동일하게 가정했습니다. 이는 실제 각국의 복잡한 정책을 단순화한 모델입니다.
