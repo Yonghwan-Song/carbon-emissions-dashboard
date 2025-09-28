@@ -1,6 +1,7 @@
 import { fetchCompanies } from "@/lib/api";
 import { CompanySummary, DashboardData } from "@/lib/data";
 import { TotalEmissionsChart } from "@/components/charts/TotalEmissionsChart";
+import Link from "next/link";
 import styles from "./page.module.css"; // 1. CSS Module import
 
 async function processDashboardData(): Promise<DashboardData> {
@@ -134,9 +135,16 @@ export default async function DashboardPage() {
             </thead>
             <tbody>
               {sortedCompanies.map((company, index) => (
-                <tr key={company.id}>
+                // 1. tr에 className을 추가하여 행 전체에 호버 효과를 줍니다.
+                <tr key={company.id} className={styles.tableRow}>
                   <td>{index + 1}</td>
-                  <td>{company.name} ({company.country})</td>
+                  <td>
+                    <Link href={`/dashboard/${company.id}`} className={styles.companyLink}>
+                      <b>{company.name} ({company.country})
+                        <span>›</span> </b>                      {/* 2. 시각적 단서를 위한 아이콘을 추가합니다. */}
+
+                    </Link>
+                  </td>
                   <td>{company.emissions.toLocaleString()}</td>
                 </tr>
               ))}

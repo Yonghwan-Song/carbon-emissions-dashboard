@@ -11,7 +11,7 @@ import {
   ResponsiveContainer,
   TooltipProps,
 } from "recharts";
-import { Company } from "@/lib/data"; // data.ts 파일 경로에 맞게 수정하세요.
+import { Company, GhgEmission } from "@/lib/data"; // data.ts 파일 경로에 맞게 수정하세요.
 import { calculateSimpleEstimatedTax } from "@/lib/api";
 
 type ChartData = {
@@ -39,15 +39,21 @@ export function TotalEmissionsChart({ companies }: TotalEmissionsChartProps) {
     const dataMap = new Map<string, ChartData>();
 
     companies.forEach((company) => {
-      company.emissions.forEach((emission) => {
-        const { yearMonth, emissions } = emission;
+      company.emissions.forEach((greenHouseGas: GhgEmission) => {
+        const { yearMonth, emissions } = greenHouseGas;
 
         if (!dataMap.has(yearMonth)) {
           dataMap.set(yearMonth, { yearMonth });
         }
 
         const monthData = dataMap.get(yearMonth)!;
-        monthData[company.name] = emissions;
+
+        // 1. 해당 월에 이 회사의 기존 배출량 합계가 있는지 확인합니다.
+        //    (없으면 기본값으로 0을 사용합니다.)
+        const currentTotal = (monthData[company.name] as number) || 0;
+
+        // 2. 기존 합계에 현재 배출량을 더해서 누적합니다.
+        monthData[company.name] = currentTotal + emissions;
       });
     });
 

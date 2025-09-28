@@ -31,7 +31,6 @@ export async function fetchPosts() {
   return _posts;
 }
 
-//* Let me handle this later if there is remaining time for me...
 export async function createOrUpdatePost(
   p: Omit<Post, "id"> & { id?: string }
 ) {
@@ -50,8 +49,6 @@ export async function createOrUpdatePost(
 
   return created;
 }
-
-// lib/tax.ts
 
 /**
  * 모든 국가에 동일하게 적용할 탄소 1톤당 고정 가격 (단위: USD)

@@ -115,3 +115,45 @@
 .companyTable tbody tr:hover {
   background-color: #f9fafb;
 }
+
+.companyLink {
+  text-decoration: none;
+  color: #111827;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.companyLink:hover {
+  color: #4f46e5;
+  text-decoration: underline;
+}
+
+.companyTable tbody tr {
+  /* ⬅️ 이 부분을 새로 추가하세요 */
+  transition: background-color 0.2s ease;
+}
+
+.companyTable tbody tr:hover {
+  /* ⬅️ 이 부분을 새로 추가하세요 */
+  background-color: #f9fafb;
+  cursor: pointer;
+}
+
+.companyLink {
+  text-decoration: none;
+  /* 변경 전: color: #111827; */
+  /* 변경 후: ⬇️ */
+  color: #4f46e5;
+  /* ⬅️ 링크에 파란색 계열의 색상을 부여 */
+  font-weight: 500;
+  transition: color 0.2s ease;
+
+  /* 아이콘과의 정렬을 위해 추가 ⬇️ */
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.companyLink:hover {
+  text-decoration: underline;
+}
