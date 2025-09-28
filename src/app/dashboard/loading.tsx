@@ -1,4 +1,10 @@
+import styles from './loading.module.css';
+
 export default function Loading() {
-  // Define the Loading UI here
-  return <div>Loading...</div>;
+  return (
+    <div className={styles.container}>
+      <div className={styles.spinner}></div>
+      <p>Loading data...</p>
+    </div>
+  );
 }

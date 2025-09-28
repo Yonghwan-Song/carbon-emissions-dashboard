@@ -85,19 +85,41 @@
   margin: 0;
 }
 
+/* .navList a { */
+/*   display: block; */
+/*   padding: 12px 20px; */
+/*   color: var(--foreground); */
+/*   text-decoration: none; */
+/*   font-size: 16px; */
+/*   transition: background-color 0.2s ease; */
+/*   border-left: 3px solid transparent; */
+/* } */
+/**/
+/* .navList a:hover { */
+/*   background-color: var(--gray-alpha-100); */
+/*   border-left-color: var(--foreground); */
+/* } */
+
 .navList a {
   display: block;
   padding: 12px 20px;
   color: var(--foreground);
   text-decoration: none;
   font-size: 16px;
-  transition: background-color 0.2s ease;
+  /* transition에 border-color와 color도 추가해주면 더 부드러워집니다. */
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   border-left: 3px solid transparent;
 }
 
+/* 2. 마우스를 올렸을 때의 스타일 (hover) */
 .navList a:hover {
-  background-color: var(--gray-alpha-100);
-  border-left-color: var(--foreground);
+  background-color: rgba(0, 0, 0, 0.05);
+  /* 살짝 어두운 배경색 */
+}
+
+.navList .activeLink {
+  background-color: #4f46e5;
+  color: white;
 }
 
 /* 다크 모드 지원 */
