@@ -1,21 +1,103 @@
-# Assumptions
+# Carbon Emissions Dashboard
 
-## This dashboard is for a multi-national company who has a lot of affiliates around the globe
+This is a corporate carbon emissions data visualization dashboard built with the Next.js 14 App Router. This project demonstrates the use of modern web development features—including Server Components, Client Components, and Server Actions—to effectively display complex data and handle user interactions.
 
-## The companies that appear in the dashboard are the affiliates of the multi-national company
+## Key Features
 
-### 속지주의
+  - 📈 **Comprehensive Dashboard:** An overview of total emissions trends, Key Performance Indicators (KPIs), and a company ranking table for at-a-glance insights.
+  - 📄 **Dynamic Detail Pages:** In-depth analysis for each company, featuring charts that break down emissions by source.
+  - ✍️ **Real-time Event Logging:** Create and log events (Posts) with immediate UI updates, using a hybrid approach of Server Actions and client-side state management.
+  - 🌐 **Persistent Client State:** Ensures user-generated data persists across client-side navigations within a single session.
 
-**핵심 원칙은 '속지주의(屬地主義, Territorial Principle)'입니다.** 즉, 비즈니스가 이루어지는 **땅(국가)의 법**을 따른다는 뜻입니다.
+## Getting Started
 
-1.  **현지 법인 설립:** 다국적 기업(예: _삼성전자_)이 해외(예: 미국 텍사스)에 공장을 지을 때는, *보통 그 나라의 법에 따라 현지 법인(예: Samsung Austin Semiconductor, LLC)*을 세웁니다. 이 회사는 _서류상으로 미국 회사입니다._
+```bash
+# 1. Clone the repository
+git clone [your-repository-url]
+cd [project-folder]
 
-2.  **현지 법률 준수:** 이 미국 회사는 당연히 사업장의 모든 활동에 대해 **미국 법률**을 따라야 합니다. 여기에는 노동법, 조세법뿐만 아니라 **환경 규제 및 탄소세 관련 법안**이 모두 포함됩니다.
+# 2. Install dependencies
+npm install
 
-3.  **국가별 세금 부과:** 따라서 삼성전자 텍사스 공장에서 나오는 탄소 배출량은 **미국의 탄소세 정책**에 따라 세금이 부과되고, 현대자동차 체코 공장은 **유럽연합(EU)의 규제**를 따르는 것입니다. 한국 본사와는 별개로 현지에서 독립적으로 세금을 내게 됩니다.
+# 3. Run the development server
+npm run dev
 
-**결론적으로, 기업의 국적과 상관없이 자회사나 계열사가 위치한 '장소'의 법률에 따라 탄소세가 부과된다고 보시면 가장 정확합니다.**
+# 4. Open your browser
+# http://localhost:3000
+```
 
-### 전제 - 탄소세 동일 가정
+## Key Design Decisions
 
-- 탄소세 계산을 위해, 모든 국가의 톤당 탄소 가격을 $50로 동일하게 가정했습니다. 이는 실제 각국의 복잡한 정책을 단순화한 모델입니다.
+This project was built with the following design decisions to create an optimal solution within the given constraints.
+
+### 1\. Strategy for the Stateless Mock API
+
+  - **Analysis:** The provided mock backend (`lib/api.ts`) was identified as a **stateless, in-memory API** that resets with every server process restart.
+  - **Decision:** This meant that server-only mutations using Next.js's `revalidatePath` would not correctly reflect data changes on the UI. To overcome this, a **hybrid pattern was adopted**. Data mutations are handled securely by **Server Actions**, but the UI is updated immediately on the **client side** using the data returned from the action. This provides a modern, secure mutation pattern while ensuring an instantaneous and responsive user experience.
+
+### 2\. Ensuring Client-State Persistence
+
+  - **Problem:** The initial hybrid approach revealed a limitation where client-side state (managed with `useState`) was lost when a user navigated away from a page and then returned.
+  - **Decision:** To solve this, the lightweight global state management library **Zustand** was introduced. By creating a global store, the application's state is decoupled from individual component lifecycles. This ensures that all user-generated data persists throughout a browser session, leading to a more robust and intuitive user experience.
+
+## Tech Stack
+
+  - **Framework:** Next.js 15 (App Router)
+  - **State Management:** Zustand
+  - **Styling:** CSS Modules
+  - **Data Visualization:** Recharts
+
+---
+
+
+
+
+
+# 탄소 배출량 대시보드 (Carbon Emissions Dashboard)
+
+Next.js 14 (App Router)를 사용하여 구현한 기업별 탄소 배출량 데이터 시각화 대시보드입니다. 이 프로젝트는 모던 웹 개발 프레임워크의 주요 기능(서버 컴포넌트, 클라이언트 컴포넌트, Server Action 등)을 활용하여 복잡한 데이터를 효과적으로 표현하고, 사용자 상호작용을 처리하는 방법을 보여줍니다.
+
+## 주요 기능
+
+  - **📈 종합 대시보드:** 전체 기업의 총배출량 추이, 핵심 성과 지표(KPI), 기업별 순위 테이블을 통해 데이터를 한눈에 파악할 수 있습니다.
+  - **📄 동적 상세 페이지:** 각 기업의 상세 데이터와 배출원(Source)별 분석 차트를 제공하여 깊이 있는 분석을 지원합니다.
+  - **✍️ 실시간 이벤트 기록:** Server Action과 클라이언트 상태 관리를 결합하여, 특정 월에 발생한 이벤트(Post)를 기록하고 UI에 즉시 반영합니다.
+  - **🌐 상태 유지:** 클라이언트 사이드 네비게이션 시에도 사용자가 생성한 데이터가 초기화되지 않도록 전역 상태 관리를 구현했습니다.
+
+## 실행 방법
+
+```bash
+# 1. 프로젝트 클론
+git clone [저장소 URL]
+cd [프로젝트 폴더]
+
+# 2. 의존성 설치
+npm install
+
+# 3. 개발 서버 실행
+npm run dev
+
+# 4. 브라우저에서 확인
+# http://localhost:3000
+```
+
+## 주요 설계 결정
+
+이 프로젝트는 주어진 제약사항 내에서 최적의 솔루션을 도출하기 위해 다음과 같은 주요 설계 결정을 내렸습니다.
+
+1.  **Stateless Mock API 대응 전략**
+
+      - **분석:** `lib/api.ts`로 제공된 Mock API가 서버 재시작 시 초기화되는 **상태 비저장(Stateless) 인메모리 방식**임을 파악했습니다.
+      - **결정:** 이로 인해 Next.js의 `revalidatePath`만으로는 데이터 변경 사항이 UI에 영구적으로 반영될 수 없다고 판단, **Server Action과 클라이언트 상태 관리를 결합한 하이브리드 패턴**을 채택했습니다. Server Action으로는 데이터의 '쓰기' 작업을 안전하게 처리하고, UI 업데이트는 클라이언트에서 즉각적으로 처리하여 최상의 사용자 경험을 제공하고자 했습니다.
+
+2.  **클라이언트 상태 영속성 확보**
+
+      - **문제:** 하이브리드 패턴 적용 시, 페이지를 이동하면 클라이언트의 `useState`가 초기화되어 새로 생성한 데이터가 사라지는 문제가 발생했습니다.
+      - **결정:** 이 문제를 해결하기 위해 경량 상태 관리 라이브러리인 **Zustand를 도입하여 전역 상태 저장소(Global Store)를 구축**했습니다. 이를 통해 사용자가 생성한 데이터가 브라우저 세션 동안 일관되게 유지되도록 하여 애플리케이션의 완성도를 높였습니다.
+
+## 기술 스택
+
+  - **Framework:** Next.js 15 (App Router)
+  - **State Management:** Zustand
+  - **Styling:** CSS Modules
+  - **Data Visualization:** Recharts
