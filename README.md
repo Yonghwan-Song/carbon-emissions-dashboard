@@ -47,6 +47,16 @@ This project was built with the following design decisions to create an optimal 
   - **Styling:** CSS Modules
   - **Data Visualization:** Recharts
 
+## Time Tracking
+
+-   **Total Estimated Time:** Approximately 12.5 hours
+-   **Breakdown:**
+    -   Sat, Sep 27: ~4.5 hours
+    -   Sun, Sep 28: ~6.5 hours
+    -   Mon, Sep 29: ~1.5 hours (final implementation and documentation)
+
+*This is an estimate tracked in a local development environment.*
+
 ---
 
 
@@ -101,3 +111,13 @@ npm run dev
   - **State Management:** Zustand
   - **Styling:** CSS Modules
   - **Data Visualization:** Recharts
+
+## 소요 시간 (Time Tracking)
+
+-   **총 소요 시간:** 약 12시간 20분
+-   **세부 내역:**
+    -   2025-09-27 (토): 약 4시간 40분
+    -   2025-09-28 (일): 약 6시간 40분
+    -   2025-09-29 (월): 약 1시간 (기능 구현 및 문서화 마무리)
+
+*위 시간은 개인적인 개발 환경에서 측정한 대략적인 추정치입니다.*
